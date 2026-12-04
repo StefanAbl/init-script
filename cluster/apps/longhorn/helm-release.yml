@@ -35,6 +35,12 @@ spec:
         backupTargetCredentialSecret: backup-secret
         storageMinimalAvailablePercentage: "20"
         defaultDataLocality: best-effort
+        # Move replicas onto underused nodes and off disks above the
+        # disk-pressure threshold (cluster setting, default 90%).
+        replicaAutoBalance: best-effort
+        # Clean up stale replicas left behind after a node outage. Without this,
+        # orphans from a worker02 outage filled its disk and blocked rebuilds.
+        orphanResourceAutoDeletion: replica-data;instance
         concurrentReplicaRebuildPerNodeLimit: "1"
         fastReplicaRebuildEnabled: "true"
         snapshotDataIntegrity: fast-check
