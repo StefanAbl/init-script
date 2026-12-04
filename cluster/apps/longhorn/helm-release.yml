@@ -23,6 +23,9 @@ spec:
       kubeletRootDir: /var/lib/kubelet
     persistence:
       defaultClassReplicaCount: 2
+      # Keep a replica on the pod's node so reads stay local. Fixed very slow
+      # SQLite access in Jellyfin. Existing volumes must be patched separately.
+      defaultDataLocality: best-effort
       reclaimPolicy: Retain
       defaultNodeSelector:
         enable: true
@@ -31,6 +34,7 @@ spec:
         backupTarget: s3://longhorn@us-east-1/
         backupTargetCredentialSecret: backup-secret
         storageMinimalAvailablePercentage: "20"
+        defaultDataLocality: best-effort
         concurrentReplicaRebuildPerNodeLimit: "1"
         fastReplicaRebuildEnabled: "true"
         snapshotDataIntegrity: fast-check
