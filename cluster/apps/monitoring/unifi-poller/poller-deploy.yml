@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: unifi-poller
-          image: golift/unifi-poller:v5.13.5
+          image: golift/unifi-poller:v5.13.6
           args:
             - -c
             - /config/poller.conf
